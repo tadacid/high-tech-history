@@ -2,7 +2,7 @@
 
 ドラッグが生んだハードウェアとソフトウェアの歴史を、スクロールで読むサイトです。
 
-https://tadacid.github.io/trip-innovation/
+https://tadacid.github.io/high-tech-history/
 
 薬物の体験が発想のもとになった発明と、薬物のために作られた道具を11件紹介します。技術史の記録で、薬物の使用を勧めるものではありません。
 
