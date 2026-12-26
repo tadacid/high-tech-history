@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>ドラッグが生んだハードウェアとソフトウェアの歴史</title>
+<meta name="description" content="薬物の体験が発想のもとになった発明と、薬物のために作られた道具を、スクロールで読む技術史のサイト。">
+<link rel="icon" href="favicon.svg">
+<link rel="canonical" href="https://tadacid.github.io/trip-innovation/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tadacid.github.io/trip-innovation/">
+<meta property="og:title" content="ドラッグが生んだハードウェアとソフトウェアの歴史">
+<meta property="og:description" content="薬物の体験が発想のもとになった発明と、薬物のために作られた道具を、スクロールで読む技術史のサイト。">
+<meta property="og:image" content="https://tadacid.github.io/trip-innovation/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Monoton&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
+<style>
+:root {
+  color-scheme: light;
+  --cx: 70vw;
+  --cy: 50svh;
+  --d: min(46vw, 74svh);
+  /* 場面の上端の波形 */
+  --wave: 0.0% 4.5vw, 2.1% 5.1vw, 4.2% 5.3vw, 6.2% 5.1vw, 8.3% 4.7vw, 10.4% 4.4vw, 12.5% 4.2vw, 14.6% 4.1vw, 16.7% 4.2vw, 18.8% 4.2vw, 20.8% 4.0vw, 22.9% 3.5vw, 25.0% 2.6vw, 27.1% 1.6vw, 29.2% 0.8vw, 31.2% 0.3vw, 33.3% 0.2vw, 35.4% 0.6vw, 37.5% 1.2vw, 39.6% 2.0vw, 41.7% 2.5vw, 43.8% 2.9vw, 45.8% 3.0vw, 47.9% 3.0vw, 50.0% 3.1vw, 52.1% 3.5vw, 54.2% 4.1vw, 56.2% 4.8vw, 58.3% 5.5vw, 60.4% 5.8vw, 62.5% 5.7vw, 64.6% 5.2vw, 66.7% 4.3vw, 68.8% 3.3vw, 70.8% 2.5vw, 72.9% 2.0vw, 75.0% 1.7vw, 77.1% 1.8vw, 79.2% 1.9vw, 81.2% 1.8vw, 83.3% 1.6vw, 85.4% 1.3vw, 87.5% 0.9vw, 89.6% 0.7vw, 91.7% 0.9vw, 93.8% 1.6vw, 95.8% 2.5vw, 97.9% 3.6vw, 100.0% 4.5vw;
+}
+* { box-sizing: border-box; min-width: 0 }
+html {
+  @media (prefers-reduced-motion: no-preference) { scroll-behavior: smooth }
+}
+body {
+  margin: 0;
+  background: #ff5fa0;
+  color: #24061f;
+  font: 500 17px/1.85 "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+  line-break: strict;
+  word-break: auto-phrase;
+  overflow-x: clip;
+  position: relative;
+}
+h1, h2, h3 {
+  margin: 0;
+  font-family: "Dela Gothic One", "Hiragino Sans", sans-serif;
+  font-weight: 400;
+  line-height: 1.25;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+h2 { font-size: clamp(28px, 4vw, 46px) }
+p { margin: 0 }
+a { color: inherit; text-underline-offset: 0.25em }
+:focus-visible { outline: 3px solid currentcolor; outline-offset: 4px }
+
+/* 場面：固定した円を、場面ごとの clip-path で切り抜く */
+.scene {
+  view-timeline: --scene block;
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 135svh;
+  margin-top: -6vw;
+  padding: 24svh 6vw;
+  background: var(--bg);
+  color: var(--ink);
+  clip-path: polygon(var(--wave), 100% 100%, 0 100%);
+
+  &.top { margin-top: 0; min-height: 115svh; padding-top: 0; clip-path: inset(0) }
+}
+.stage {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+
+  & > * {
+    position: absolute;
+    left: var(--cx);
+    top: var(--cy);
+    translate: -50% -50%;
+  }
+  & > .rings {
+    width: 130vmax;
+    height: 130vmax;
+    fill: var(--ring);
+    fill-rule: evenodd;
+    animation: turn linear both;
+    animation-timeline: --scene;
+  }
+  & > .art { width: var(--d); height: var(--d); overflow: visible }
+}
+.scene:not(.on) > .stage { visibility: hidden }
+.say {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  width: min(31rem, 43vw);
+  padding: 40px 44px 44px;
+  border-radius: 56px 96px 64px 110px / 80px 56px 104px 60px;
+  background: var(--bg);
+
+  & a { justify-self: start; font-size: 14px }
+}
+.year {
+  font: 400 clamp(64px, 9vw, 124px)/1 Monoton, "Dela Gothic One", sans-serif;
+  white-space: nowrap;
+
+  & small { font: 400 20px/1 "Dela Gothic One", sans-serif; margin-inline-start: 4px }
+}
+.keep { white-space: nowrap }
+.basis { font-weight: 700; font-size: 15px }
+
+/* 動き：どれもスクロール位置に連動する */
+.spin, .turn, .breath { transform-origin: 0 0; animation: linear both; animation-timeline: --scene }
+.spin { animation-name: spin }
+.turn { animation-name: turn }
+.breath { animation-name: breath }
+.draw { stroke-dasharray: 1; animation: draw linear both; animation-timeline: --scene; animation-range: cover 25% cover 60% }
+.bar { transform-origin: 0 0; animation: bar 1.2s ease-in-out infinite alternate paused }
+.scene.on .bar { animation-play-state: running }
+@keyframes spin { to { rotate: 360deg } }
+@keyframes turn { from { rotate: -50deg } to { rotate: 50deg } }
+@keyframes breath { from { scale: 0.8 } 50% { scale: 1.1 } to { scale: 0.8 } }
+@keyframes draw { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+@keyframes bar { from { scale: 1 0.4 } to { scale: 1 1 } }
+@keyframes globe { from { transform: rotateX(-18deg) rotateY(0deg) } to { transform: rotateX(-18deg) rotateY(300deg) } }
+
+/* 3Dの地球儀 */
+.globe {
+  width: var(--d);
+  height: var(--d);
+  perspective: 1400px;
+
+  & div { position: absolute; inset: 0; transform-style: preserve-3d; animation: globe linear both; animation-timeline: --scene }
+  & i { position: absolute; inset: 0; border: 5px solid var(--ink); border-radius: 50% }
+}
+
+/* 表紙 */
+#liquid { left: 0; top: 0; translate: none; width: 100%; height: 100% }
+.top {
+  & .say { width: min(35rem, 50vw); gap: 22px; padding: 52px 52px 56px }
+  & h1 { font-size: clamp(30px, 3.9vw, 52px) }
+  & span { display: block }
+  & nav { display: flex; flex-wrap: wrap; gap: 8px }
+  & nav a, & nav button { font-size: 16px }
+}
+.pill, dialog button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 22px;
+  background: #24061f;
+  color: #fff;
+  font: 700 16px/1 "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover { background: #d3200f }
+}
+
+/* 俗説 */
+.myths {
+  position: relative;
+  margin-top: -6vw;
+  padding: calc(6vw + 88px) 6vw calc(6vw + 88px);
+  background: #fff;
+  clip-path: polygon(var(--wave), 100% 100%, 0 100%);
+
+  & .list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 6vw; max-width: 1100px; margin-top: 48px }
+  & h3 { font-size: clamp(20px, 2.2vw, 26px); line-height: 1.45 }
+  & p { margin-top: 10px; max-width: 34rem }
+}
+
+footer {
+  position: relative;
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+  margin-top: -6vw;
+  padding: calc(6vw + 72px) 6vw 96px;
+  background: #ff5fa0;
+  clip-path: polygon(var(--wave), 100% 100%, 0 100%);
+
+  & p { max-width: 38rem }
+}
+
+dialog {
+  width: min(720px, calc(100% - 32px));
+  max-height: 84svh;
+  padding: 40px clamp(20px, 5vw, 48px);
+  border: 0;
+  border-radius: 40px 64px 48px 72px;
+  background: #ffe14a;
+  color: #24061f;
+
+  &::backdrop { background: rgb(36 6 31 / 70%) }
+  & h2 { font-size: 26px; outline: 0 }
+  & dl { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 16px 12px; margin: 28px 0 }
+  & dt { font-weight: 700 }
+  & dd { margin: 0 }
+}
+
+/* 読んだ分だけ回る錠剤。押すと先頭に戻る */
+.back {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  animation: spin linear both;
+  animation-timeline: scroll(root);
+
+  & svg { display: block }
+}
+
+@media (width <= 800px) {
+  :root { --cx: 50vw; --cy: 28svh; --d: min(80vw, 44svh) }
+  body { font-size: 16px }
+  .scene { align-items: start; min-height: 125svh; padding: 57svh 16px 20svh }
+  .scene.top { padding-top: 50svh; min-height: 118svh }
+  .say, .top .say { width: 100%; padding: 26px 26px 32px; gap: 10px; border-radius: 40px 64px 44px 72px / 52px 40px 64px 44px }
+  .top .say { gap: 16px }
+  .myths, footer { padding-inline: 20px }
+  .back { position: absolute }
+  .myths .list { grid-template-columns: minmax(0, 1fr) }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { animation: none !important }
+}
+</style>
+</head>
+<body>
+
+<header class="scene top" id="top" style="--bg:#ffe14a;--ink:#24061f">
+  <div class="stage"><canvas id="liquid"></canvas><svg class="art" data-art="tablet"></svg></div>
+  <div class="say">
+    <h1><span>ドラッグが生んだ</span><span>ハードウェアと</span><span>ソフトウェアの歴史</span></h1>
+    <p>薬物の体験が発想のもとになった発明と、薬物のために作られた道具を、11件紹介します。</p>
+    <nav><a class="pill" href="#lsd">LSD</a><a class="pill" href="#myths">俗説の検証</a><a class="pill" href="#others">LSD以外</a></nav>
+  </div>
+</header>
+
+<main>
+<section class="scene" id="lsd" style="--bg:#ff7a1a;--ring:#ffa22e;--ink:#2a0d00" data-rings="12 7 0.1">
+  <div class="stage"><svg class="art" data-art="bicycle"></svg></div>
+  <div class="say">
+    <h2>第1部 LSD</h2>
+    <p>1943年、スイスの化学者アルベルト・ホフマンがLSDの作用に気づきました。実験の日に自転車で帰宅した話が有名です。1960年代なかばまで米国では合法で、カリフォルニアの技術者たちも試しています。</p>
+  </div>
+</section>
+
+<section class="scene" style="--bg:#12bdb0;--ring:#3fd6c4;--ink:#04262a" data-rings="14 5 0.12">
+  <div class="stage"><svg class="art" data-art="wheel"></svg></div>
+  <div class="say">
+    <p class="year">1960<small>年代前半</small></p>
+    <h2>トイレ練習用の<wbr>水車</h2>
+    <p>マウスの発明者ダグラス・エンゲルバートは、LSDを使う創造性の実験に参加しました。そこで思いついたと伝えられるのが、男の子のトイレ練習用の玩具です。尿が当たると、小さな水車が回って音が鳴ります。</p>
+    <p class="basis">作り手がLSDを使用</p>
+    <a href="https://www.bunkhistory.org/resources/338">出典：Bunk History</a>
+  </div>
+</section>
+
+<section class="scene" style="--bg:#d3200f;--ring:#e8452f;--ink:#fff" data-rings="16 3 0.16">
+  <div class="stage"><svg class="art" data-art="knob"></svg></div>
+  <div class="say">
+    <p class="year">1965<small>年</small></p>
+    <h2>Buchla 100</h2>
+    <p>ドン・ブックラが作ったモジュラーシンセサイザーです。LSDを配る催し「アシッド・テスト」でも彼の機材が鳴っていました。2019年には、古い実機を修理していた技術者が、残っていた結晶に触れてLSDを摂取する事故も起きています。</p>
+    <p class="basis">作り手もLSDを使ったとされる</p>
+    <a href="https://www.synthtopia.com/content/2019/05/22/the-buchla-red-panel-lsd-legend-was-true/">出典：Synthtopia</a>
+  </div>
+</section>
+
+<section class="scene" style="--bg:#1c3fd6;--ring:#3c62f0;--ink:#fff" data-rings="18 9 0.06">
+  <div class="stage"><svg class="art" data-art="speaker"></svg></div>
+  <div class="say">
+    <p class="year">1974<small>年</small></p>
+    <h2>Wall of Sound</h2>
+    <p>グレイトフル・デッドの巨大音響システムです。設計の中心にいたオウズリー・スタンリーは、LSDの密造でも知られていました。大会場でも歪まない音を実現しましたが、重さと費用がかさみ、完全な形で使われたのは3月から10月まででした。</p>
+    <p class="basis">作り手がLSDを密造</p>
+    <a href="https://en.wikipedia.org/wiki/Wall_of_Sound_(Grateful_Dead)">出典：Wikipedia</a>
+  </div>
+</section>
+
+<section class="scene" style="--bg:#ffd91a;--ring:#ffb52b;--ink:#2b1a00" data-rings="13 2 0.22">
+  <div class="stage"><svg class="art" data-art="pcr"></svg></div>
+  <div class="say">
+    <p class="year">1983<small>年</small></p>
+    <h2>PCR</h2>
+    <p>DNAの一部を、温度の上げ下げだけで何百万倍にも増やす方法です。感染症の検査や犯罪捜査に使われ、発明したキャリー・マリスは1993年にノーベル化学賞を受けました。</p>
+    <p>マリスは、LSDを使っていなくてもPCRを発明できたかと自問し、「かなり疑わしい」と答えています。</p>
+    <p class="basis">本人がLSDの影響を証言</p>
+    <a href="https://www.iflscience.com/health-and-medicine/lsd-dna-pcr-the-strange-origins-of-a-biology-revolution/">出典：IFLScience</a>
+  </div>
+</section>
+
+<section class="scene" style="--bg:#075346;--ring:#0b6a58;--ink:#f2fff4" data-rings="15 11 0.05">
+  <div class="stage"><svg class="art" data-art="sky"></svg></div>
+  <div class="say">
+    <p class="year">1987<small>年</small></p>
+    <h2>HyperCard</h2>
+    <p>カードをリンクでつなぐ、Macintosh用のソフトウェアです。作者のビル・アトキンソンは、LSDを使って自宅前のベンチで過ごした1985年の夜に、分野ごとに分かれた知識をつなぐ方法を考えたと語っています。ゲーム『Myst』はこのソフトで作られました。</p>
+    <p class="basis">本人がLSDの影響を証言</p>
+    <a href="https://boingboing.net/2018/06/18/apples-hypercard-was-inspire.html">出典：Boing Boing</a>
+  </div>
+</section>
+
+<section class="scene" style="--bg:#ff8a5c;--ring:#ffab7f;--ink:#360a06" data-rings="12 4 0.18">
+  <div class="stage"><div class="globe"><div data-globe></div></div></div>
+  <div class="say">
+    <p class="year">1994<small>年</small></p>
+    <h2>VRML</h2>
+    <p>ウェブ上に3D空間を作るための言語です。考案者の一人マーク・ペシは、LSDを使ったときに仕組みの全体像が一気に見えたと話しています。細部を詰める作業には、その後3年かかりました。</p>
+    <p class="basis">本人がLSDの影響を証言</p>
+    <a href="https://maps.org/news-letters/v10n3/10304pes.html">出典：MAPS Bulletin</a>
+  </div>
+</section>
+
+<section class="scene" style="--bg:#ff6fae;--ring:#ff94c5;--ink:#330018" data-rings="14 8 0.09">
+  <div class="stage"><svg class="art" data-art="visualizer"></svg></div>
+  <div class="say">
+    <p class="year">2001<small>年</small></p>
+    <h2>iTunesの<wbr>ビジュアライザー</h2>
+    <p>音楽に合わせて模様が動く機能です。スティーブ・ジョブズは、これを見ると若いころのサイケデリック体験を思い出すと話したと伝えられています。</p>
+    <p class="basis">作り手がLSDを使用</p>
+    <a href="https://www.computerworld.com/article/1607821/tech-visionaries-and-lsd-turn-on-tune-in-geek-out.html">出典：Computerworld</a>
+  </div>
+</section>
+
+<section class="myths" id="myths">
+  <h2>よくある話は<wbr>本当か</h2>
+  <div class="list">
+    <div><h3>マウスはLSDから<wbr>生まれた？</h3><p>確認できません。着想は1961年の会議中とされ、LSDと結びつける本人の証言は見つかっていません。</p></div>
+    <div><h3>iPodはジョブズの<wbr>LSD体験のおかげ？</h3><p>確認できません。iTunesのもとになったのは、Appleが買収したSoundJam MPというソフトです。</p></div>
+    <div><h3>DNAの二重らせんは<wbr>LSDで見えた？</h3><p>根拠は又聞きです。発見者の一人フランシス・クリックが2004年に亡くなった後に広まりました。LSDの影響を自分で語ったマリスは、PCRを発明した別の人です。</p></div>
+    <div><h3>LSDとUNIXは<wbr>バークレー生まれ？</h3><p>どちらも違います。LSDはスイスのバーゼル、UNIXはニュージャージー州のベル研究所で生まれました。</p></div>
+  </div>
+</section>
+
+<section class="scene" id="others" style="--bg:#f4f1ff;--ring:#ffd3e6;--ink:#24061f" data-rings="12 6 0.12">
+  <div class="stage"><svg class="art" data-art="gears"></svg></div>
+  <div class="say">
+    <h2>第2部 <wbr>LSD以外の薬物</h2>
+    <p>LSD以外では、薬物を使ったり売買したりする必要から作られた道具が目立ちます。</p>
+  </div>
+</section>
+
+<section class="scene" style="--bg:#8fd4ff;--ring:#b5e3ff;--ink:#03233d" data-rings="13 5 0.15">
+  <div class="stage"><svg class="art" data-art="porthole"></svg></div>
+  <div class="say">
+    <p class="year">1799<small>年</small></p>
+    <h2>ワットの<wbr>気体吸入装置</h2>
+    <p>化学者ハンフリー・デービーは、蒸気機関で知られるジェームズ・ワットが設計した密閉箱に入り、<span class="keep">笑気ガス</span>を大量に吸う実験をしました。装置のもともとの目的は、気体による病気の治療です。</p>
+    <p class="basis">笑気ガスの実験に使用</p>
+    <a href="https://publicdomainreview.org/essay/o-excellent-air-bag-humphry-davy-and-nitrous-oxide">出典：The Public Domain Review</a>
+  </div>
+</section>
+
+<section class="scene" style="--bg:#14702f;--ring:#1f8a3f;--ink:#fff" data-rings="14 7 0.13">
+  <div class="stage"><svg class="art" data-art="network"></svg></div>
+  <div class="say">
+    <p class="year">1971<small>年ごろ</small></p>
+    <h2>ARPANETの<wbr>大麻取引</h2>
+    <p>スタンフォード大学の学生が、インターネットの前身ARPANETを使い、MITの学生と大麻の売買を取り決めたと伝えられています。世界初の電子商取引とも言われますが、代金はネットワークの外で支払われました。</p>
+    <p class="basis">大麻の売買に使用</p>
+    <a href="https://www.smithsonianmag.com/smart-news/what-was-first-thing-sold-internet-180957414/">出典：Smithsonian Magazine</a>
+  </div>
+</section>
+
+<section class="scene" style="--bg:#4a1d10;--ring:#5f2a18;--ink:#fff1e2" data-rings="16 4 0.1">
+  <div class="stage"><svg class="art" data-art="coffee"></svg></div>
+  <div class="say">
+    <p class="year">1991<small>年</small></p>
+    <h2>コーヒーポットの<wbr>監視カメラ</h2>
+    <p>ケンブリッジ大学の研究者が、別の階にあるポットの残量を手元の画面で見るために作りました。1993年にウェブへ公開され、世界初のウェブカメラと呼ばれています。</p>
+    <p class="basis">カフェインのために製作</p>
+    <a href="https://www.cl.cam.ac.uk/coffee/qsf/coffee.html">出典：ケンブリッジ大学</a>
+  </div>
+</section>
+
+<section class="scene" style="--bg:#c9ea3d;--ring:#ddf56f;--ink:#1c2600" data-rings="13 6 0.17">
+  <div class="stage"><svg class="art" data-art="volcano"></svg></div>
+  <div class="say">
+    <p class="year">2000<small>年</small></p>
+    <h2>Volcano</h2>
+    <p>ドイツのマルクス・シュトルツが開発した、大麻の気化器です。燃やさずに成分を取り出し、風船のような袋にためます。のちに医療機器の認証も受けました。</p>
+    <p class="basis">大麻のために製作</p>
+    <a href="https://www.leafly.com/news/strains-products/volcano-brief-history-worlds-iconic-vaporizer">出典：Leafly</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <h2>ほかにもある話</h2>
+  <p>シェアウェア、イルカと話すための装置、闇サイトなど、本編に載せなかった9件を一覧にまとめました。</p>
+  <button class="pill" type="button" command="show-modal" commandfor="more">9件を見る</button>
+  <p>このサイトは技術史の記録で、薬物の使用を勧めるものではありません。紹介した薬物の多くは日本で規制されていて、所持や使用は違法です。</p>
+  <p>事実確認中の下書きです。公開前に、引用と数字を出典の原文と照合します。</p>
+</footer>
+
+<dialog id="more" closedby="any">
+  <h2 tabindex="-1" autofocus>本編に載せなかった9件</h2>
+  <dl>
+    <dt>1966年</dt><dd>技術者ら27人が、LSDかメスカリンを使って仕事の難題に取り組んだ実験</dd>
+    <dt>1975年</dt><dd>プログラミング言語MARLANのコンパイラ。LSDで設計の矛盾に気づいたと本人が記録</dd>
+    <dt>1980年代</dt><dd>イルカに人工言語を教えるJANUS計画。LSDやケタミンの自己実験で知られるジョン・C・リリーが主導</dd>
+    <dt>1983年</dt><dd>ワープロソフトPC-Writeのシェアウェア販売。発想の一部はサイケデリック体験から来たと本人が発言</dd>
+    <dt>1985年</dt><dd>LSDの伝道者ティモシー・リアリーの性格分析ソフトMind Mirror</dd>
+    <dt>1992年</dt><dd>ゲーム『Ecco the Dolphin』。リリーが元ネタと言われるが、作者は影響を否定</dd>
+    <dt>2011年</dt><dd>違法薬物の闇サイトSilk Road。ビットコイン決済の初期の大きな例</dd>
+    <dt>2012年</dt><dd>たばこと大麻に使える携帯型気化器PAX。のちの電子たばこJUULにつながる</dd>
+    <dt>2021年</dt><dd>HyperCardの作者アトキンソンが匿名で設計に加わった、幻覚剤用の吸入器LightWand</dd>
+  </dl>
+  <button type="button" command="close" commandfor="more">閉じる</button>
+</dialog>
+
+<a class="back" href="#top"><svg data-art="tablet"><title>先頭へ戻る</title></svg></a>
+
+<script>
+{
+  const TAU = Math.PI * 2;
+  const rep = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+  const polar = (r, a) => `${(r * Math.cos(a)).toFixed(1)} ${(r * Math.sin(a)).toFixed(1)}`;
+  const circle = (r, fill, more = '') => `<circle r="${r}" fill="${fill}" ${more}/>`;
+  // 波打つ輪：半径r、波の数k、波の深さa、位相p
+  const wobble = (r, k, a, p) => 'M' + Array.from({ length: 180 }, (_, i) => {
+    const t = i / 180 * TAU;
+    return polar(r * (1 + a * Math.sin(k * t + p)), t);
+  }).join('L') + 'Z';
+
+  const INK = '#24061f';
+  const line = (w, c = INK) => `stroke="${c}" stroke-width="${w}"`;
+
+  const art = {
+    tablet: () => `${circle(190, '#fff', line(10))}
+      <path d="M-134 134A190 190 0 0 0 134 -134A230 230 0 0 1 -134 134Z" fill="#ffc2da"/>
+      ${circle(158, 'none', line(5, '#f3a3c3'))}
+      <path d="M0 -112V-10M-58 -76A96 96 0 1 0 58 -76" fill="none" ${line(26)} stroke-linecap="round"/>`,
+
+    bicycle: () => `<path d="M0 0L-330 -250M0 0L-300 40" ${line(18)}/>
+      <g class="spin">${circle(188, 'none', line(22))}${circle(170, 'none', line(6, '#fff'))}
+      ${rep(28, i => `<path d="M${polar(20, i / 28 * TAU + (i % 2 ? 1.4 : -1.4))}L${polar(168, i / 28 * TAU)}" ${line(2.5)}/>`)}
+      ${rep(3, i => `<path d="M${polar(60, i / 3 * TAU)}L${polar(166, i / 3 * TAU)}" ${line(9, '#fff')}/>`)}</g>
+      ${circle(24, '#d3200f', line(8))}`,
+
+    wheel: () => `<path d="M235 -330C225 -250 215 -190 172 -120" fill="none" ${line(26, '#ffe14a')} stroke-linecap="round"/>
+      ${rep(5, i => `<circle cx="${196 + 22 * Math.sin(i * 2.3)}" cy="${-70 + i * 44}" r="${11 - i}" fill="#ffe14a"/>`)}
+      <g class="spin">
+      ${rep(10, i => `<g transform="rotate(${i * 36})"><path d="M118 -8L196 -34L200 26L118 12Z" fill="#ff5fa0" ${line(6)} stroke-linejoin="round"/><path d="M122 10L198 22L200 26L118 14Z" fill="#b81d63"/><path d="M0 0H120" ${line(12)}/></g>`)}
+      ${circle(124, 'none', line(24))}${circle(124, 'none', line(12, '#ffe14a'))}</g>
+      ${circle(40, '#ffe14a', line(8))}${circle(13, INK)}`,
+
+    knob: () => `${circle(196, '#e9e4de', line(8))}
+      ${rep(21, i => { const a = (135 + i * 13.5) / 360 * TAU; return `<path d="M${polar(i % 5 ? 160 : 152, a)}L${polar(178, a)}" ${line(i % 5 ? 4 : 9)}/>`; })}
+      <path d="M-300 230C-220 60 -160 250 -70 172M320 220C190 330 170 90 70 172" fill="none" ${line(20)} stroke-linecap="round"/>
+      <path d="M-300 230C-220 60 -160 250 -70 172" fill="none" ${line(12, '#12bdb0')} stroke-linecap="round"/>
+      <path d="M320 220C190 330 170 90 70 172" fill="none" ${line(12, '#ffe14a')} stroke-linecap="round"/>
+      ${circle(136, INK)}
+      <g class="turn">${rep(24, i => `<path d="M${polar(118, i / 24 * TAU)}L${polar(134, i / 24 * TAU)}" ${line(8, '#5d2a55')}/>`)}
+      ${circle(108, '#1c3fd6')}<path d="M-76 76A108 108 0 0 0 76 -76A150 150 0 0 1 -76 76Z" fill="#122a99"/>
+      <path d="M0 -38V-126" ${line(16, '#fff')} stroke-linecap="round"/></g>`,
+
+    speaker: () => `${circle(196, INK)}
+      ${rep(8, i => `<circle r="8" fill="#8d97c9" transform="rotate(${i * 45 + 22}) translate(182 0)"/>`)}
+      ${circle(166, '#ff5fa0')}
+      <g class="breath">${circle(146, INK)}${circle(134, '#ffe14a')}${circle(116, '#ff7a1a')}${circle(98, '#ffe14a')}${circle(80, '#ff7a1a')}
+      ${circle(58, INK)}<path d="M-34 -18A40 40 0 0 1 10 -38" fill="none" ${line(9, '#fff')} stroke-linecap="round"/></g>`,
+
+    pcr: () => `<g class="spin">${circle(194, '#fff', line(8))}
+      ${rep(16, i => `<g transform="rotate(${i * 22.5}) translate(156 0)">${circle(25, ['#ff5fa0', '#12bdb0', '#1c3fd6', '#d3200f'][i % 4], line(6))}<circle cx="-6" cy="-6" r="7" fill="#fff"/></g>`)}</g>
+      ${circle(112, INK)}
+      ${[['95℃', '#d3200f'], ['55℃', '#1c3fd6'], ['72℃', '#c2500a']].map(([t, c], i) => {
+        const a = (-90 + i * 120) / 360 * TAU, b = 1.0;
+        return `<path d="M${polar(102, a - b)}A102 102 0 0 1 ${polar(102, a + b)}L0 0Z" fill="${c}"/>
+          <text x="${66 * Math.cos(a)}" y="${66 * Math.sin(a) + 9}" fill="#fff" text-anchor="middle" font-family="Dela Gothic One" font-size="25">${t}</text>`;
+      }).join('')}
+      ${circle(22, '#fff', line(6))}`,
+
+    sky: () => {
+      const cards = [[-112, -58], [-36, -128], [58, -96], [116, -14], [6, -32], [-84, 34]];
+      return `<clipPath id="moon"><circle r="190"/></clipPath>${circle(196, '#ff9d5c')}
+      <g clip-path="url(#moon)">${circle(190, '#10202e')}
+      ${rep(70, i => `<circle cx="${(i * 83) % 380 - 190}" cy="${(i * 137) % 330 - 190}" r="${1.2 + i % 3}" fill="#fff"/>`)}
+      <path class="draw" pathLength="1" d="M${cards.map(c => c.join(' ')).join('L')}L-112 -58" fill="none" ${line(4, '#ffe14a')}/>
+      ${cards.map(([x, y], i) => `<g transform="translate(${x} ${y})"><path d="M-27 -19H27V19H-27Z" fill="${['#fff', '#ff5fa0', '#12bdb0'][i % 3]}"/><path d="M-18 -8H18M-18 2H8" ${line(4)}/></g>`).join('')}
+      <path d="M-200 142Q0 112 200 142V200H-200Z" fill="#04110c"/>
+      <path d="M-74 88H74V98H-74ZM-74 106H74V116H-74ZM-84 124H84V136H-84ZM-68 136H-56V168H-68ZM56 136H68V168H56Z" fill="#ff9d5c"/>
+      <path d="M-26 126C-26 78 -20 72 0 72S26 78 26 126Z" fill="#04110c" ${line(3, '#ff9d5c')}/><circle cy="52" r="17" fill="#04110c" ${line(3, '#ff9d5c')}/></g>`;
+    },
+
+    visualizer: () => `${circle(108, INK)}
+      ${rep(60, i => { const h = 38 + 46 * Math.abs(Math.sin(i * 0.52) * Math.cos(i * 0.21)); return `<g transform="rotate(${i * 6}) translate(0 114)"><rect class="bar" style="animation-delay:${-(i % 7) * 0.3}s" x="-5" width="10" height="${h}" rx="5" fill="${['#1c3fd6', '#d3200f', '#ffe14a'][i % 3]}"/></g>`; })}
+      ${circle(98, '#fff')}${circle(38, '#ff6fae', line(5))}
+      <path d="M-78 -9V9L-64 0ZM-64 -9V9L-50 0Z" transform="rotate(180 -64 0)" fill="${INK}"/><path d="M50 -9V9L64 0ZM64 -9V9L78 0Z" fill="${INK}"/>
+      <path d="M-14 -72H14M-14 -64H14M-14 -56H14" ${line(4)}/><path d="M-9 56V74L5 65ZM9 56V74M15 56V74" fill="${INK}" ${line(3)}/>`,
+
+    gears: () => {
+      const gear = (n, r, c) => `<g class="spin">${rep(n, i => `<path d="M-17 ${-r + 8}L-11 ${-r - 26}H11L17 ${-r + 8}Z" transform="rotate(${i * 360 / n})" fill="${c}" ${line(7)} stroke-linejoin="round"/>`)}${circle(r, c, line(7))}${rep(5, i => `<circle r="${r * 0.2}" transform="rotate(${i * 72}) translate(${r * 0.6} 0)" fill="#f4f1ff" ${line(7)}/>`)}${circle(r * 0.18, INK)}</g>`;
+      return `<g transform="translate(-34 -30)">${gear(16, 134, '#12bdb0')}</g><g transform="translate(150 118)"><g transform="scale(-1 1)">${gear(9, 72, '#ff5fa0')}</g></g>`;
+    },
+
+    porthole: () => `<path d="M170 -40H420V20H170Z" fill="#c2500a" ${line(8)}/><path d="M250 -40V-92M214 -92H286" ${line(16)} stroke-linecap="round"/>
+      ${circle(196, '#e8892f', line(8))}
+      ${rep(12, i => `<g transform="rotate(${i * 30}) translate(170 0)">${circle(11, '#ffd38a', line(5))}</g>`)}
+      ${circle(144, '#0b4a7a', line(8))}
+      <g class="turn">${rep(5, i => `<path d="${wobble(128 - i * 24, 4, 0.1, i * 0.9)}" fill="${i % 2 ? '#0b4a7a' : '#eaf7ff'}"/>`)}</g>
+      <path d="M-104 -72A126 126 0 0 1 -40 -120" fill="none" ${line(12, '#fff')} stroke-linecap="round"/>`,
+
+    network: () => {
+      const p = i => polar(168, i / 12 * TAU);
+      return `${circle(196, '#0a3a1a', line(8, '#c9ea3d'))}
+      ${rep(12, i => `<path d="M${p(i)}L${p(i + 5)}M${p(i)}L${p(i + 1)}" ${line(2.5, '#3f9c58')}/>`)}
+      <g class="turn">${[0, 38, -38, 76, -76, 118, -118].map((a, i) => { const l = [150, 136, 136, 108, 108, 66, 66][i]; return `<path d="M0 0C${l * 0.24} ${-l * 0.3} ${l * 0.17} ${-l * 0.72} 0 ${-l}C${-l * 0.17} ${-l * 0.72} ${-l * 0.24} ${-l * 0.3} 0 0Z" transform="translate(0 34) rotate(${a})" fill="${i % 2 ? '#8fd13f' : '#c9ea3d'}" ${line(4, '#0a3a1a')}/>`; }).join('')}
+      <path d="M0 34V104" ${line(8, '#c9ea3d')} stroke-linecap="round"/></g>
+      ${rep(12, i => `<circle r="11" transform="translate(${p(i)})" fill="#fff"/>`)}
+      <path class="draw" pathLength="1" d="M-134 0C-80 170 80 170 134 0" fill="none" ${line(7, '#ff5fa0')}/>
+      ${[[-134, 'Stanford'], [134, 'MIT']].map(([x, t]) => `<g transform="translate(${x} 0)"><rect x="-62" y="-24" width="124" height="48" rx="24" fill="#ff5fa0" ${line(6)}/><text y="8" text-anchor="middle" fill="${INK}" font-family="Dela Gothic One" font-size="20">${t}</text></g>`).join('')}`;
+    },
+
+    coffee: () => `${circle(192, '#ffc2da')}${circle(160, 'none', line(5, '#f08bb5'))}
+      <path d="M96 -30H176Q196 -30 196 -8V8Q196 30 176 30H96Z" fill="#fff" ${line(7)}/><path d="M124 -10H168V10H124Z" fill="#ffc2da" ${line(6)}/>
+      ${circle(126, '#fff', line(7))}${circle(106, '#2b0d05')}
+      <g class="turn"><path d="M${Array.from({ length: 130 }, (_, i) => polar(6 + i * 0.68, i * 0.14)).join('L')}" fill="none" ${line(9, '#c9723a')} stroke-linecap="round"/></g>
+      <path d="M-230 -160V-215H-175M230 -160V-215H175M-230 160V215H-175M230 160V215H175" fill="none" ${line(9, '#fff')}/>
+      <circle cx="-196" cy="-181" r="11" fill="#ff3b28"/>`,
+
+    volcano: () => `<path d="M-46 112H46L104 236H-104Z" fill="#dfe5ea" ${line(8)} stroke-linejoin="round"/><path d="M14 116H46L100 232H44Z" fill="#a9b4bd"/>
+      <circle cx="-30" cy="190" r="15" fill="#d3200f" ${line(6)}/><circle cx="24" cy="190" r="15" fill="#ff7a1a" ${line(6)}/>
+      <path d="M-24 74H24V114H-24Z" fill="${INK}"/>
+      <g transform="translate(0 -56)">${circle(142, '#fff', line(8))}
+      <g class="turn">${rep(5, i => `<path d="${wobble(118 - i * 22, 5, 0.12, i * 0.8)}" fill="${i % 2 ? '#fff' : '#ffb3d1'}"/>`)}</g>
+      <path d="M-98 -60A116 116 0 0 1 -46 -106" fill="none" ${line(11, '#ff5fa0')} stroke-linecap="round"/></g>`
+  };
+
+  for (const el of document.querySelectorAll('[data-art]')) {
+    el.setAttribute('viewBox', '-200 -200 400 400');
+    el.insertAdjacentHTML('beforeend', art[el.dataset.art]());
+  }
+  for (const el of document.querySelectorAll('[data-rings]')) {
+    const [n, k, a] = el.dataset.rings.split(' ').map(Number);
+    const d = rep(n, i => wobble(880 * (i + 1) / n, k, a, i * 0.3));
+    el.querySelector('.stage').insertAdjacentHTML('afterbegin', `<svg class="rings" viewBox="-1000 -1000 2000 2000"><path d="${d}"/></svg>`);
+  }
+  document.querySelector('[data-globe]').innerHTML =
+    rep(9, i => `<i style="transform:rotateY(${i * 20}deg)"></i>`) +
+    rep(7, i => { const a = (i - 3) * 0.4; return `<i style="transform:translateY(calc(var(--d) * ${(Math.sin(a) / 2).toFixed(3)})) rotateX(90deg) scale(${Math.cos(a).toFixed(3)})"></i>`; });
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let playing = false;
+  let draw = () => {};
+
+  // 見えている場面だけを動かす
+  const watch = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      target.classList.toggle('on', isIntersecting);
+      if (target.id === 'top') {
+        const start = isIntersecting && !playing;
+        playing = isIntersecting;
+        if (start) requestAnimationFrame(ms => draw(ms));
+      }
+    }
+  }, { rootMargin: '30%' });
+  document.querySelectorAll('.scene').forEach(s => watch.observe(s));
+
+  // 表紙の液体模様。WebGLが使えなければ黄色の地のまま
+  const canvas = document.getElementById('liquid');
+  const gl = canvas.getContext('webgl2');
+  if (gl) {
+    const program = gl.createProgram();
+    const add = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(program, s); };
+    add(gl.VERTEX_SHADER, `#version 300 es
+      void main() { vec2 p = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 4. - 1.; gl_Position = vec4(p, 0, 1); }`);
+    add(gl.FRAGMENT_SHADER, `#version 300 es
+      precision highp float;
+      uniform vec2 size, center;
+      uniform float time, scroll;
+      out vec4 color;
+      vec3 ink(float i) {
+        int n = int(mod(i, 5.));
+        return n == 0 ? vec3(1., .37, .63) : n == 1 ? vec3(1., .88, .29) : n == 2 ? vec3(.07, .74, .69) : n == 3 ? vec3(1., .48, .1) : vec3(.83, .13, .06);
+      }
+      void main() {
+        vec2 p = (gl_FragCoord.xy - center) / min(size.x, size.y) * 2.;
+        float near = smoothstep(.4, 1.6, length(p));
+        for (float i = 1.; i < 5.; i++) p += near * .4 / i * sin(p.yx * i * 1.5 + vec2(time * .2, time * .16) + i * 1.7 + scroll);
+        float v = length(p) * 3.2 - time * .12 + .3 * sin(atan(p.y, p.x) * 6. + scroll * 4. + time * .15) + 50.;
+        color = vec4(mix(ink(floor(v) - 1.), ink(floor(v)), smoothstep(0., fwidth(v) * 1.5, fract(v))), 1.);
+      }`);
+    gl.linkProgram(program);
+    gl.useProgram(program);
+    const at = name => gl.getUniformLocation(program, name);
+    const [size, center, time, scroll] = ['size', 'center', 'time', 'scroll'].map(at);
+    const tablet = document.querySelector('.top .art');
+    draw = ms => {
+      const s = Math.min(devicePixelRatio, 1.5);
+      const w = Math.round(canvas.clientWidth * s), h = Math.round(canvas.clientHeight * s);
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
+      const b = tablet.getBoundingClientRect();
+      gl.uniform2f(size, w, h);
+      gl.uniform2f(center, (b.left + b.width / 2) * s, h - (b.top + b.height / 2) * s);
+      gl.uniform1f(time, still ? 8 : ms / 1000);
+      gl.uniform1f(scroll, still ? 0 : scrollY / innerHeight);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (playing && !still) requestAnimationFrame(draw);
+    };
+    if (still) addEventListener('resize', () => draw(0));
+  }
+}
+</script>
+</body>
+</html>
