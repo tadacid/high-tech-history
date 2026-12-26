@@ -1,6 +1,6 @@
-# trip-innovation
+# high-tech-history
 
-「ドラッグが生んだハードウェアとソフトウェアの歴史」をスクロールで読むサイトです。
+ドラッグが生んだハードウェアとソフトウェアの歴史を、スクロールで読むサイトです。
 
 https://tadacid.github.io/trip-innovation/
 
