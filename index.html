@@ -15,7 +15,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Monoton&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Shrikhand&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
 <style>
 :root {
   color-scheme: light;
@@ -101,12 +101,36 @@ a { color: inherit; text-underline-offset: 0.25em }
 
   & a { justify-self: start; font-size: 14px }
 }
+/* 年号：数字のまわりに色の輪が広がる */
 .year {
-  font: 400 clamp(64px, 9vw, 124px)/1 Monoton, "Dela Gothic One", sans-serif;
+  isolation: isolate;
+  padding-block: 0.2em;
+  font: 400 clamp(64px, 8vw, 112px)/1 Shrikhand, "Dela Gothic One", sans-serif;
   white-space: nowrap;
 
-  & small { font: 400 20px/1 "Dela Gothic One", sans-serif; margin-inline-start: 4px }
+  & small { font: 400 20px/1 "Dela Gothic One", sans-serif; margin-inline-start: 24px }
+  & span {
+    position: relative;
+    display: inline-block;
+    paint-order: stroke fill;
+    -webkit-text-stroke: 0.14em var(--bg);
+    stroke-linejoin: round;
+
+    &::before, &::after {
+      content: attr(data-year) / "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      color: var(--in);
+      -webkit-text-stroke: 0.28em var(--in);
+      animation: ripple linear both;
+      animation-timeline: --scene;
+      animation-range: cover 15% cover 45%;
+    }
+    &::after { z-index: -2; color: var(--out); -webkit-text-stroke: 0.42em var(--out) }
+  }
 }
+@keyframes ripple { from { -webkit-text-stroke-width: 0.1em } }
 .keep { white-space: nowrap }
 .basis { font-weight: 700; font-size: 15px }
 
@@ -340,7 +364,7 @@ dialog {
 <section class="scene" id="toy" style="--bg:#12bdb0;--ring:#3fd6c4;--ink:#04262a" data-rings="14 5 0.12">
   <div class="stage"><svg class="art" data-art="wheel"></svg></div>
   <div class="say">
-    <p class="year">1960<small>年代前半</small></p>
+    <p class="year" style="--in:#ffe14a;--out:#ff5fa0"><span data-year="1960">1960</span><small>年代前半</small></p>
     <h2>トイレ練習用の<wbr>水車</h2>
     <p>マウスの発明者ダグラス・エンゲルバートは、LSDを使う創造性の実験に参加しました。そこで思いついたと伝えられるのが、男の子のトイレ練習用の玩具です。尿が当たると、小さな水車が回って音が鳴ります。</p>
     <p class="basis">作り手がLSDを使用</p>
@@ -351,7 +375,7 @@ dialog {
 <section class="scene" id="buchla" style="--bg:#d3200f;--ring:#e8452f;--ink:#fff" data-rings="16 3 0.16">
   <div class="stage"><svg class="art" data-art="knob"></svg></div>
   <div class="say">
-    <p class="year">1965<small>年</small></p>
+    <p class="year" style="--in:#ff7a1a;--out:#ff5fa0"><span data-year="1965">1965</span><small>年</small></p>
     <h2>Buchla 100</h2>
     <p>ドン・ブックラが作ったモジュラーシンセサイザーです。LSDを配る催し「アシッド・テスト」でも彼の機材が鳴っていました。2019年には、古い実機を修理していた技術者が、残っていた結晶に触れてLSDを摂取する事故も起きています。</p>
     <p class="basis">作り手もLSDを使ったとされる</p>
@@ -362,7 +386,7 @@ dialog {
 <section class="scene" id="wall" style="--bg:#1c3fd6;--ring:#3c62f0;--ink:#fff" data-rings="18 9 0.06">
   <div class="stage"><svg class="art" data-art="speaker"></svg></div>
   <div class="say">
-    <p class="year">1974<small>年</small></p>
+    <p class="year" style="--in:#ffe14a;--out:#12bdb0"><span data-year="1974">1974</span><small>年</small></p>
     <h2>Wall of Sound</h2>
     <p>グレイトフル・デッドの巨大音響システムです。設計の中心にいたオウズリー・スタンリーは、LSDの密造でも知られていました。大会場でも歪まない音を実現しましたが、重さと費用がかさみ、完全な形で使われたのは3月から10月まででした。</p>
     <p class="basis">作り手がLSDを密造</p>
@@ -373,7 +397,7 @@ dialog {
 <section class="scene" id="pcr" style="--bg:#ffd91a;--ring:#ffb52b;--ink:#2b1a00" data-rings="13 2 0.22">
   <div class="stage"><svg class="art" data-art="pcr"></svg></div>
   <div class="say">
-    <p class="year">1983<small>年</small></p>
+    <p class="year" style="--in:#d3200f;--out:#12bdb0"><span data-year="1983">1983</span><small>年</small></p>
     <h2>PCR</h2>
     <p>DNAの一部を、温度の上げ下げだけで何百万倍にも増やす方法です。感染症の検査や犯罪捜査に使われ、発明したキャリー・マリスは1993年にノーベル化学賞を受けました。1985年ごろには、作業を自動化する試作機Mr. Cycleも作られています。</p>
     <p>マリスは、LSDを使っていなくてもPCRを発明できたかと自問し、「かなり疑わしい」と答えています。ただし、思いついた瞬間はしらふだったそうです。</p>
@@ -385,7 +409,7 @@ dialog {
 <section class="scene" id="hypercard" style="--bg:#075346;--ring:#0b6a58;--ink:#f2fff4" data-rings="15 11 0.05">
   <div class="stage"><svg class="art" data-art="sky"></svg></div>
   <div class="say">
-    <p class="year">1987<small>年</small></p>
+    <p class="year" style="--in:#ff7a1a;--out:#ffe14a"><span data-year="1987">1987</span><small>年</small></p>
     <h2>HyperCard</h2>
     <p>カードをリンクでつなぐ、Macintosh用のソフトウェアです。作者のビル・アトキンソンは、LSDを使って自宅前のベンチで過ごした1985年の夜に、分野ごとに分かれた知識をつなぐ方法を考えたと語っています。ゲーム『Myst』はこのソフトで作られました。</p>
     <p class="basis">本人がLSDの影響を証言</p>
@@ -396,7 +420,7 @@ dialog {
 <section class="scene" id="vrml" style="--bg:#ff8a5c;--ring:#ffab7f;--ink:#360a06" data-rings="12 4 0.18">
   <div class="stage"><div class="globe"><div data-globe></div></div></div>
   <div class="say">
-    <p class="year">1994<small>年</small></p>
+    <p class="year" style="--in:#ffe14a;--out:#d3200f"><span data-year="1994">1994</span><small>年</small></p>
     <h2>VRML</h2>
     <p>ウェブ上に3D空間を作るための言語です。考案者の一人マーク・ペシは、LSDを使ったときに仕組みの全体像が一気に見えたと話しています。細部を詰める作業には、その後3年かかりました。</p>
     <p class="basis">本人がLSDの影響を証言</p>
@@ -407,7 +431,7 @@ dialog {
 <section class="scene" id="itunes" style="--bg:#ff6fae;--ring:#ff94c5;--ink:#330018" data-rings="14 8 0.09">
   <div class="stage"><svg class="art" data-art="visualizer"></svg></div>
   <div class="say">
-    <p class="year">2001<small>年</small></p>
+    <p class="year" style="--in:#ffe14a;--out:#1c3fd6"><span data-year="2001">2001</span><small>年</small></p>
     <h2>iTunesの<wbr>ビジュアライザー</h2>
     <p>音楽に合わせて模様が動く機能です。スティーブ・ジョブズは、これを見ると若いころのサイケデリック体験を思い出すと話したと伝えられています。</p>
     <p class="basis">作り手がLSDを使用</p>
@@ -436,7 +460,7 @@ dialog {
 <section class="scene" style="--bg:#8fd4ff;--ring:#b5e3ff;--ink:#03233d" data-rings="13 5 0.15">
   <div class="stage"><svg class="art" data-art="porthole"></svg></div>
   <div class="say">
-    <p class="year">1799<small>年</small></p>
+    <p class="year" style="--in:#ff5fa0;--out:#1c3fd6"><span data-year="1799">1799</span><small>年</small></p>
     <h2>ワットの<wbr>気体吸入装置</h2>
     <p>化学者ハンフリー・デービーは、蒸気機関で知られるジェームズ・ワットが設計した密閉箱に入り、<span class="keep">笑気ガス</span>を大量に吸う実験をしました。装置のもともとの目的は、気体による病気の治療です。</p>
     <p class="basis">笑気ガスの実験に使用</p>
@@ -447,7 +471,7 @@ dialog {
 <section class="scene" style="--bg:#14702f;--ring:#1f8a3f;--ink:#fff" data-rings="14 7 0.13">
   <div class="stage"><svg class="art" data-art="network"></svg></div>
   <div class="say">
-    <p class="year">1971<small>年ごろ</small></p>
+    <p class="year" style="--in:#ffe14a;--out:#ff5fa0"><span data-year="1971">1971</span><small>年ごろ</small></p>
     <h2>ARPANETの<wbr>大麻取引</h2>
     <p>スタンフォード大学の学生が、インターネットの前身ARPANETを使い、MITの学生と大麻の売買を取り決めたと伝えられています。世界初の電子商取引とも言われますが、代金はネットワークの外で支払われました。</p>
     <p class="basis">大麻の売買に使用</p>
@@ -458,7 +482,7 @@ dialog {
 <section class="scene" style="--bg:#4a1d10;--ring:#5f2a18;--ink:#fff1e2" data-rings="16 4 0.1">
   <div class="stage"><svg class="art" data-art="coffee"></svg></div>
   <div class="say">
-    <p class="year">1991<small>年</small></p>
+    <p class="year" style="--in:#ff7a1a;--out:#ffc2da"><span data-year="1991">1991</span><small>年</small></p>
     <h2>コーヒーポットの<wbr>監視カメラ</h2>
     <p>ケンブリッジ大学の研究者が、別の階にあるポットの残量を手元の画面で見るために作りました。1993年にウェブへ公開され、世界初のウェブカメラと呼ばれています。</p>
     <p class="basis">カフェインのために製作</p>
@@ -469,7 +493,7 @@ dialog {
 <section class="scene" style="--bg:#c9ea3d;--ring:#ddf56f;--ink:#1c2600" data-rings="13 6 0.17">
   <div class="stage"><svg class="art" data-art="volcano"></svg></div>
   <div class="say">
-    <p class="year">2000<small>年</small></p>
+    <p class="year" style="--in:#ff5fa0;--out:#12bdb0"><span data-year="2000">2000</span><small>年</small></p>
     <h2>Volcano</h2>
     <p>ドイツのマルクス・シュトルツが開発した、大麻の気化器です。燃やさずに成分を取り出し、風船のような袋にためます。のちに医療機器の認証も受けました。</p>
     <p class="basis">大麻のために製作</p>
