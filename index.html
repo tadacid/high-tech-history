@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <title>high-tech-history</title>
-<meta name="description" content="薬物の体験が発想のもとになった発明と、薬物のために作られた道具を、スクロールで読む技術史のサイト。">
+<meta name="description" content="薬物の体験が発想のもとになった発明と、薬物のために作られた道具を、LSD年表とスクロールで読む技術史のサイト。">
 <link rel="icon" href="favicon.svg">
 <link rel="canonical" href="https://tadacid.github.io/high-tech-history/">
 <meta property="og:type" content="website">
@@ -88,6 +88,7 @@ a { color: inherit; text-underline-offset: 0.25em }
   }
   & > .art { width: var(--d); height: var(--d); overflow: visible }
 }
+.scene[id]:not(.top) { scroll-margin-top: -17svh }
 .scene:not(.on) > .stage { visibility: hidden }
 .say {
   position: relative;
@@ -159,6 +160,56 @@ a { color: inherit; text-underline-offset: 0.25em }
   &:hover { background: #d3200f }
 }
 
+/* 年表 */
+.years {
+  view-timeline: --years block;
+  position: relative;
+  margin-top: -6vw;
+  padding: calc(6vw + 24px) 6vw calc(6vw + 32px);
+  background: #ff5fa0;
+  clip-path: polygon(var(--wave), 100% 100%, 0 100%);
+
+  & > * { max-width: 900px; margin-inline: auto }
+  & h2 { text-align: center }
+  & > p { max-width: 40rem; margin-top: 8px; font-size: 15px; line-height: 1.7 }
+  & .track { position: relative; margin-top: 16px }
+  & svg {
+    position: absolute;
+    inset: 40px 0 0;
+    margin-inline: auto;
+    width: 120px;
+    height: calc(100% - 40px);
+    animation: grow linear both;
+    animation-timeline: --years;
+    animation-range: entry 30% cover 45%;
+  }
+  & table { position: relative; width: 100%; table-layout: fixed; border-collapse: collapse; line-height: 1.35 }
+  & thead th { height: 40px; font: 400 17px/1 "Dela Gothic One", "Hiragino Sans", sans-serif }
+  & th:nth-child(2) { width: 132px }
+  & td { height: 46px; padding: 1px 12px; font-weight: 700; font-size: 18px }
+  & td:first-child, & thead th:first-child { text-align: right }
+  & td:last-child, & thead th:last-child { text-align: left }
+  & thead th { padding-inline: 12px }
+  & tbody th { font: 400 19px/1 "Dela Gothic One", "Hiragino Sans", sans-serif; white-space: nowrap }
+  & a, & button, & td span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 22px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    word-break: keep-all;
+  }
+  & a, & button { display: inline-block; padding-block: 8px; text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer }
+  & .said { background: #ffe14a }
+  & > p .said { padding: 2px 10px; border-radius: 12px; font-weight: 700 }
+}
+@keyframes grow { from { clip-path: inset(0 -20px 100%) } to { clip-path: inset(0 -20px 0) } }
+
 /* 俗説 */
 .myths {
   position: relative;
@@ -224,6 +275,18 @@ dialog {
   .top .say { gap: 16px }
   .myths, footer { padding-inline: 20px }
   .back { position: absolute }
+  .scene[id]:not(.top) { scroll-margin-top: -2svh }
+  .years {
+    padding-inline: 8px;
+    & > p { padding-inline: 12px }
+    & svg { width: 64px }
+    & table { font-size: 14px }
+    & thead th { font-size: 14px; padding-inline: 4px }
+    & th:nth-child(2) { width: 84px }
+    & td { padding: 1px; font-size: 14px }
+    & tbody th { font-size: 15px }
+    & a, & button, & td span { padding-inline: 12px }
+  }
   .myths .list { grid-template-columns: minmax(0, 1fr) }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -238,11 +301,35 @@ dialog {
   <div class="say">
     <h1><span>high-</span><span>tech-</span><span>history</span></h1>
     <p>薬物の体験が発想のもとになった発明と、薬物のために作られた道具を、11件紹介します。</p>
-    <nav><a class="pill" href="#lsd">LSD</a><a class="pill" href="#myths">俗説の検証</a><a class="pill" href="#others">LSD以外</a></nav>
+    <nav><a class="pill" href="#timeline">年表</a><a class="pill" href="#lsd">LSD</a><a class="pill" href="#myths">俗説の検証</a><a class="pill" href="#others">LSD以外</a></nav>
   </div>
 </header>
 
 <main>
+<section class="years" id="timeline">
+  <h2>LSD年表</h2>
+  <p><span class="said">黄色</span>は、作った本人や参加者がLSDなどの影響を語っているものです。ほかは、作り手がLSDを使ったり密造したりしていたものです。</p>
+  <div class="track">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="50.0,0.0 62.2,1.7 72.8,3.3 80.3,5.0 83.8,6.7 82.8,8.3 77.5,10.0 68.5,11.7 57.1,13.3 44.7,15.0 33.0,16.7 23.6,18.3 17.7,20.0 16.0,21.7 18.9,23.3 26.0,25.0 36.2,26.7 48.2,28.3 60.5,30.0 71.4,31.7 79.4,33.3 83.6,35.0 83.3,36.7 78.5,38.3 70.0,40.0 58.8,41.7 46.4,43.3 34.6,45.0 24.7,46.7 18.3,48.3 16.0,50.0 18.3,51.7 24.7,53.3 34.6,55.0 46.4,56.7 58.8,58.3 70.0,60.0 78.5,61.7 83.3,63.3 83.6,65.0 79.4,66.7 71.4,68.3 60.5,70.0 48.2,71.7 36.2,73.3 26.0,75.0 18.9,76.7 16.0,78.3 17.7,80.0 23.6,81.7 33.0,83.3 44.7,85.0 57.1,86.7 68.5,88.3 77.5,90.0 82.8,91.7 83.8,93.3 80.3,95.0 72.8,96.7 62.2,98.3 50.0,100.0" fill="none" stroke="#ffe14a" stroke-width="14" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+    <table>
+      <thead><tr><th scope="col">ハードウェア</th><th scope="col">年</th><th scope="col">ソフトウェア</th></tr></thead>
+      <tbody>
+      <tr><td><a href="#toy">トイレ練習用の<wbr>水車</a></td><th scope="row">1960年代</th><td></td></tr>
+      <tr><td><a href="#buchla">Buchla 100</a></td><th scope="row">1965</th><td></td></tr>
+      <tr><td><button type="button" command="show-modal" commandfor="more" class="said">技術者の<wbr>問題解決実験</button></td><th scope="row">1966</th><td><span>同左</span></td></tr>
+      <tr><td><a href="#wall">Wall of Sound</a></td><th scope="row">1974</th><td></td></tr>
+      <tr><td></td><th scope="row">1975</th><td><button type="button" command="show-modal" commandfor="more" class="said">MARLANの<wbr>コンパイラ</button></td></tr>
+      <tr><td><button type="button" command="show-modal" commandfor="more">JANUS計画</button></td><th scope="row">1980年代</th><td><span>同左</span></td></tr>
+      <tr><td><a href="#pcr" class="said">PCRと<wbr>自動化装置</a></td><th scope="row">1983</th><td><button type="button" command="show-modal" commandfor="more" class="said">PC-Write</button></td></tr>
+      <tr><td></td><th scope="row">1985</th><td><button type="button" command="show-modal" commandfor="more">Mind Mirror</button></td></tr>
+      <tr><td></td><th scope="row">1987</th><td><a href="#hypercard" class="said">HyperCard</a></td></tr>
+      <tr><td></td><th scope="row">1994</th><td><a href="#vrml" class="said">VRML</a></td></tr>
+      <tr><td></td><th scope="row">2001</th><td><a href="#itunes">iTunesの<wbr>ビジュアライザー</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
 <section class="scene" id="lsd" style="--bg:#ff7a1a;--ring:#ffa22e;--ink:#2a0d00" data-rings="12 7 0.1">
   <div class="stage"><svg class="art" data-art="bicycle"></svg></div>
   <div class="say">
@@ -251,7 +338,7 @@ dialog {
   </div>
 </section>
 
-<section class="scene" style="--bg:#12bdb0;--ring:#3fd6c4;--ink:#04262a" data-rings="14 5 0.12">
+<section class="scene" id="toy" style="--bg:#12bdb0;--ring:#3fd6c4;--ink:#04262a" data-rings="14 5 0.12">
   <div class="stage"><svg class="art" data-art="wheel"></svg></div>
   <div class="say">
     <p class="year">1960<small>年代前半</small></p>
@@ -262,7 +349,7 @@ dialog {
   </div>
 </section>
 
-<section class="scene" style="--bg:#d3200f;--ring:#e8452f;--ink:#fff" data-rings="16 3 0.16">
+<section class="scene" id="buchla" style="--bg:#d3200f;--ring:#e8452f;--ink:#fff" data-rings="16 3 0.16">
   <div class="stage"><svg class="art" data-art="knob"></svg></div>
   <div class="say">
     <p class="year">1965<small>年</small></p>
@@ -273,7 +360,7 @@ dialog {
   </div>
 </section>
 
-<section class="scene" style="--bg:#1c3fd6;--ring:#3c62f0;--ink:#fff" data-rings="18 9 0.06">
+<section class="scene" id="wall" style="--bg:#1c3fd6;--ring:#3c62f0;--ink:#fff" data-rings="18 9 0.06">
   <div class="stage"><svg class="art" data-art="speaker"></svg></div>
   <div class="say">
     <p class="year">1974<small>年</small></p>
@@ -284,19 +371,19 @@ dialog {
   </div>
 </section>
 
-<section class="scene" style="--bg:#ffd91a;--ring:#ffb52b;--ink:#2b1a00" data-rings="13 2 0.22">
+<section class="scene" id="pcr" style="--bg:#ffd91a;--ring:#ffb52b;--ink:#2b1a00" data-rings="13 2 0.22">
   <div class="stage"><svg class="art" data-art="pcr"></svg></div>
   <div class="say">
     <p class="year">1983<small>年</small></p>
     <h2>PCR</h2>
-    <p>DNAの一部を、温度の上げ下げだけで何百万倍にも増やす方法です。感染症の検査や犯罪捜査に使われ、発明したキャリー・マリスは1993年にノーベル化学賞を受けました。</p>
+    <p>DNAの一部を、温度の上げ下げだけで何百万倍にも増やす方法です。感染症の検査や犯罪捜査に使われ、発明したキャリー・マリスは1993年にノーベル化学賞を受けました。1985年ごろには、作業を自動化する試作機Mr. Cycleも作られています。</p>
     <p>マリスは、LSDを使っていなくてもPCRを発明できたかと自問し、「かなり疑わしい」と答えています。ただし、思いついた瞬間はしらふだったそうです。</p>
     <p class="basis">本人がLSDの影響を証言</p>
     <a href="https://www.iflscience.com/health-and-medicine/lsd-dna-pcr-the-strange-origins-of-a-biology-revolution/">出典：IFLScience</a>
   </div>
 </section>
 
-<section class="scene" style="--bg:#075346;--ring:#0b6a58;--ink:#f2fff4" data-rings="15 11 0.05">
+<section class="scene" id="hypercard" style="--bg:#075346;--ring:#0b6a58;--ink:#f2fff4" data-rings="15 11 0.05">
   <div class="stage"><svg class="art" data-art="sky"></svg></div>
   <div class="say">
     <p class="year">1987<small>年</small></p>
@@ -307,7 +394,7 @@ dialog {
   </div>
 </section>
 
-<section class="scene" style="--bg:#ff8a5c;--ring:#ffab7f;--ink:#360a06" data-rings="12 4 0.18">
+<section class="scene" id="vrml" style="--bg:#ff8a5c;--ring:#ffab7f;--ink:#360a06" data-rings="12 4 0.18">
   <div class="stage"><div class="globe"><div data-globe></div></div></div>
   <div class="say">
     <p class="year">1994<small>年</small></p>
@@ -318,7 +405,7 @@ dialog {
   </div>
 </section>
 
-<section class="scene" style="--bg:#ff6fae;--ring:#ff94c5;--ink:#330018" data-rings="14 8 0.09">
+<section class="scene" id="itunes" style="--bg:#ff6fae;--ring:#ff94c5;--ink:#330018" data-rings="14 8 0.09">
   <div class="stage"><svg class="art" data-art="visualizer"></svg></div>
   <div class="say">
     <p class="year">2001<small>年</small></p>
